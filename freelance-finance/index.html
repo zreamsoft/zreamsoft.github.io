@@ -1,0 +1,415 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Freelancer Finance Spreadsheet — Income, Invoice &amp; Tax Tracker | ZREAMSOFT</title>
+<meta name="description" content="A 9-tab Excel &amp; Google Sheets workbook for freelancers: track income, platform fees, expenses, invoices and tax set-aside automatically. $19, instant download.">
+<link rel="canonical" href="https://www.zreamsoft.com/freelance-finance/">
+<meta name="theme-color" content="#0B1120">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ZREAMSOFT">
+<meta property="og:title" content="Freelancer Finance OS — know your real profit">
+<meta property="og:description" content="Income, invoice and tax tracking for freelancers in one Excel &amp; Google Sheets workbook. $19, instant download.">
+<meta property="og:url" content="https://www.zreamsoft.com/freelance-finance/">
+<meta property="og:image" content="https://www.zreamsoft.com/freelance-finance/img/cover.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230B1120'/%3E%3Cpath d='M18 44V20h10c8 0 12 4 12 10 0 4-2 7-6 9l8 5h-8l-7-5h-2v5h-7zm7-11h3c4 0 6-1 6-4s-2-4-6-4h-3v8z' fill='%235EEAD4'/%3E%3C/svg%3E">
+<style>
+  :root{
+    --bg:#0B1120; --bg2:#0F172A; --card:#111C31; --line:rgba(148,163,184,.2);
+    --text:#E2E8F0; --muted:#94A3B8; --dim:#64748B;
+    --teal:#5EEAD4; --teal2:#14B8A6; --amber:#F59E0B; --ink:#06231D;
+    --max:1120px; --radius:18px;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0; background:var(--bg); color:var(--text);
+    font-family:"Segoe UI",system-ui,-apple-system,BlinkMacSystemFont,Arial,sans-serif;
+    line-height:1.6; -webkit-font-smoothing:antialiased;
+  }
+  a{color:var(--teal);text-decoration:none}
+  a:hover{text-decoration:underline}
+  img{max-width:100%;display:block}
+  .wrap{max-width:var(--max);margin:0 auto;padding:0 24px}
+  .sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);border:0}
+
+  /* header */
+  header{position:sticky;top:0;z-index:50;background:rgba(11,17,32,.86);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+  .nav{display:flex;align-items:center;justify-content:space-between;height:64px}
+  .logo{font-weight:800;letter-spacing:1.6px;font-size:15px;color:var(--text)}
+  .logo b{color:var(--teal)}
+  .navlinks{display:flex;gap:22px;align-items:center}
+  .navlinks a{color:var(--muted);font-size:14px;font-weight:600}
+  .navlinks a:hover{color:var(--text);text-decoration:none}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:10px;padding:12px 18px;font-weight:800;font-size:15px;border:1px solid transparent;transition:.15s}
+  .btn-primary{background:var(--teal);color:var(--ink);box-shadow:0 12px 34px rgba(20,184,166,.22)}
+  .btn-primary:hover{filter:brightness(1.06);text-decoration:none}
+  .btn-ghost{background:transparent;color:var(--text);border-color:var(--line)}
+  .btn-ghost:hover{border-color:var(--teal);color:var(--teal);text-decoration:none}
+  .nav .btn{padding:9px 14px;font-size:14px}
+
+  /* hero */
+  .hero{position:relative;overflow:hidden;padding:72px 0 56px}
+  .hero::before{content:"";position:absolute;inset:0;background:
+    radial-gradient(48% 44% at 8% 0%,rgba(20,184,166,.18),transparent 65%),
+    radial-gradient(42% 38% at 96% 100%,rgba(245,158,11,.10),transparent 65%);pointer-events:none}
+  .hero .wrap{position:relative;display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:center}
+  .eyebrow{display:inline-flex;gap:8px;align-items:center;font-size:12px;font-weight:800;letter-spacing:2px;color:var(--teal);border:1px solid rgba(94,234,212,.3);background:rgba(20,184,166,.08);padding:8px 13px;border-radius:999px}
+  h1{font-size:clamp(34px,5vw,58px);line-height:1.04;letter-spacing:-1.8px;margin:20px 0 0;font-weight:800}
+  h1 .accent{color:var(--teal)}
+  .lede{font-size:clamp(16px,1.6vw,19px);color:var(--muted);margin:18px 0 0;max-width:560px}
+  .cta-row{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}
+  .micro{display:flex;gap:16px;flex-wrap:wrap;margin-top:18px;font-size:13px;color:var(--dim)}
+  .micro span{display:inline-flex;gap:6px;align-items:center}
+  .tick{color:var(--teal);font-weight:800}
+  .shot{background:var(--bg2);border:1px solid var(--line);border-radius:16px;box-shadow:0 40px 100px rgba(0,0,0,.55);overflow:hidden}
+  .shot-bar{height:38px;display:flex;align-items:center;gap:6px;padding:0 14px;background:#111C31;border-bottom:1px solid var(--line)}
+  .dot{width:8px;height:8px;border-radius:50%}.d1{background:#F87171}.d2{background:#FBBF24}.d3{background:#34D399}
+  .shot-bar .name{margin-left:10px;font-size:12px;color:var(--muted)}
+  .shot img{width:100%;height:auto}
+  .shotcap{font-size:12px;color:var(--dim);margin-top:10px;text-align:center}
+
+  /* sections */
+  section{padding:64px 0}
+  .section-head{max-width:720px;margin-bottom:30px}
+  h2{font-size:clamp(26px,3.4vw,38px);line-height:1.12;letter-spacing:-1px;margin:0;font-weight:800}
+  h2 .accent{color:var(--teal)}
+  .section-head p{color:var(--muted);margin:12px 0 0;font-size:16px}
+  .kicker{font-size:12px;font-weight:800;letter-spacing:2px;color:var(--teal);margin:0 0 10px}
+
+  .problems{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  .problem{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px}
+  .problem h3{margin:0 0 6px;font-size:17px}
+  .problem p{margin:0;color:var(--muted);font-size:14px}
+  .problem .icon{font-size:20px;margin-bottom:10px}
+
+  .features{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+  .feature{background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:18px}
+  .feature .num{font-size:11px;font-weight:800;letter-spacing:1.4px;color:var(--teal)}
+  .feature h3{margin:5px 0 4px;font-size:16px}
+  .feature p{margin:0;color:var(--muted);font-size:13px;line-height:1.5}
+
+  /* calculator */
+  .calc-wrap{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:start}
+  .panel{background:var(--bg2);border:1px solid var(--line);border-radius:var(--radius);padding:24px}
+  .panel h3{margin:0 0 4px;font-size:18px}
+  .panel .hint{margin:0 0 18px;color:var(--dim);font-size:13px}
+  .field{margin-bottom:16px}
+  .field label{display:block;font-size:13px;font-weight:700;color:var(--text);margin-bottom:6px}
+  .field .sub{font-weight:400;color:var(--dim);font-size:12px}
+  .inputrow{display:flex;align-items:center;gap:8px;background:#0B1120;border:1px solid var(--line);border-radius:10px;padding:0 12px}
+  .inputrow:focus-within{border-color:var(--teal);box-shadow:0 0 0 3px rgba(94,234,212,.12)}
+  .inputrow span{color:var(--dim);font-weight:700}
+  .inputrow input,.inputrow select{flex:1;background:transparent;border:0;outline:0;color:var(--text);font-size:16px;font-weight:700;padding:13px 0;font-family:inherit;min-width:0}
+  .inputrow select{cursor:pointer}
+  .inputrow select option{background:#0F172A;color:var(--text)}
+  .results .row{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid rgba(148,163,184,.12);font-size:14px}
+  .results .row:last-child{border-bottom:0}
+  .results .row span:first-child{color:var(--muted)}
+  .results .row span:last-child{font-weight:800;font-variant-numeric:tabular-nums}
+  .results .big{font-size:17px}
+  .results .reserve span:last-child{color:var(--amber)}
+  .results .take span:last-child{color:var(--teal)}
+  .results .annual{margin-top:16px;padding-top:14px;border-top:1px solid var(--line);font-size:13px;color:var(--dim)}
+  .note{margin:14px 0 0;font-size:12px;color:var(--dim)}
+
+  /* pricing */
+  .price-card{background:linear-gradient(160deg,rgba(20,184,166,.10),rgba(15,23,42,.6));border:1px solid rgba(94,234,212,.3);border-radius:var(--radius);padding:28px;display:grid;grid-template-columns:1.1fr .9fr;gap:26px;align-items:center}
+  .price{font-size:44px;font-weight:800;letter-spacing:-1.5px;line-height:1}
+  .price small{font-size:14px;color:var(--dim);font-weight:600;letter-spacing:0}
+  .included{list-style:none;padding:0;margin:14px 0 0;display:grid;gap:8px;font-size:14px;color:var(--muted)}
+  .included li{display:flex;gap:9px;align-items:flex-start}
+  .included .tick{margin-top:1px}
+
+  .who{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  .who div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;font-size:14px;color:var(--muted)}
+  .who b{display:block;color:var(--text);font-size:15px;margin-bottom:4px}
+
+  details{background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:0 18px;margin-bottom:10px}
+  details summary{cursor:pointer;padding:16px 0;font-weight:700;font-size:15px;list-style:none;display:flex;justify-content:space-between;gap:12px;align-items:center}
+  details summary::-webkit-details-marker{display:none}
+  details summary::after{content:"+";color:var(--teal);font-weight:800;font-size:18px}
+  details[open] summary::after{content:"–"}
+  details p{margin:0 0 16px;color:var(--muted);font-size:14px}
+
+  .final{text-align:center;background:linear-gradient(180deg,transparent,rgba(20,184,166,.06));border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .final h2{margin-bottom:10px}
+  .final p{color:var(--muted);margin:0 auto 22px;max-width:620px}
+
+  footer{padding:34px 0;color:var(--dim);font-size:13px}
+  .foot{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap;align-items:center}
+  .foot a{color:var(--muted)}
+
+  @media (max-width:900px){
+    .hero .wrap{grid-template-columns:1fr;gap:30px}
+    .problems,.features,.who{grid-template-columns:1fr 1fr}
+    .calc-wrap,.price-card{grid-template-columns:1fr}
+    .navlinks{display:none}
+  }
+  @media (max-width:600px){
+    section{padding:48px 0}
+    .hero{padding:48px 0 40px}
+    .problems,.features,.who{grid-template-columns:1fr}
+    .wrap{padding:0 18px}
+    .cta-row .btn{width:100%}
+  }
+  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a class="logo" href="/" aria-label="ZREAMSOFT home">ZREAM<b>SOFT</b></a>
+    <nav class="navlinks" aria-label="Main">
+      <a href="#features">What's inside</a>
+      <a href="#calculator">Free calculator</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <a class="btn btn-primary" href="https://zreamer.gumroad.com/l/freelancer-finance-os?utm_source=zreamsoft&amp;utm_medium=website&amp;utm_campaign=landing&amp;utm_content=nav" target="_blank" rel="noopener">Get it — $19</a>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="wrap">
+      <div>
+        <span class="eyebrow">EXCEL + GOOGLE SHEETS · 9 TABS</span>
+        <h1>Know your <span class="accent">real profit.</span><br>Not just revenue.</h1>
+        <p class="lede">Freelancer Finance OS tracks income, platform fees, expenses, invoices and the tax you should set aside — in one workbook that updates itself.</p>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="https://zreamer.gumroad.com/l/freelancer-finance-os?utm_source=zreamsoft&amp;utm_medium=website&amp;utm_campaign=landing&amp;utm_content=hero" target="_blank" rel="noopener">Get the workbook — $19</a>
+          <a class="btn btn-ghost" href="#calculator">Try the free calculator</a>
+        </div>
+        <div class="micro">
+          <span><b class="tick">✓</b> Instant download</span>
+          <span><b class="tick">✓</b> 14-day money-back guarantee</span>
+          <span><b class="tick">✓</b> No subscription</span>
+        </div>
+      </div>
+      <div>
+        <div class="shot">
+          <div class="shot-bar"><i class="dot d1"></i><i class="dot d2"></i><i class="dot d3"></i><span class="name">Dashboard · sample data</span></div>
+          <img src="img/dashboard.png" width="1920" height="1032" alt="Freelancer Finance OS dashboard showing gross income, costs, net profit, outstanding invoices and tax set-aside" fetchpriority="high">
+        </div>
+        <p class="shotcap">Real screenshot of the included sample workbook.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="section-head">
+        <p class="kicker">THE PROBLEM</p>
+        <h2>Freelance money is messy.<br><span class="accent">Your books shouldn't be.</span></h2>
+        <p>Three things quietly cost freelancers money every month.</p>
+      </div>
+      <div class="problems">
+        <div class="problem"><div class="icon">📉</div><h3>Revenue is not profit</h3><p>Platform fees and business expenses disappear from the number you celebrate. You need the number that is actually yours.</p></div>
+        <div class="problem"><div class="icon">⏰</div><h3>Late invoices slip</h3><p>Without a balance and overdue tracker, “I'll chase it later” becomes a lost payment.</p></div>
+        <div class="problem"><div class="icon">🧾</div><h3>The tax bill surprises you</h3><p>If you only set tax aside at year-end, the money is already spent. Set it aside when the payment lands.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="features">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="kicker">WHAT'S INSIDE</p>
+        <h2>Nine tabs. <span class="accent">One workbook.</span></h2>
+        <p>Not a blank template — a working system with 1,279 formulas, dropdowns and charts.</p>
+      </div>
+      <div class="features">
+        <div class="feature"><div class="num">01</div><h3>Dashboard</h3><p>Gross income, costs, net profit, outstanding invoices and tax reserve at a glance.</p></div>
+        <div class="feature"><div class="num">02</div><h3>Income Log</h3><p>Record gross received, platform fees and the net that actually hit your account.</p></div>
+        <div class="feature"><div class="num">03</div><h3>Expense Log</h3><p>500 rows, dropdown categories, receipt references and a deductible flag.</p></div>
+        <div class="feature"><div class="num">04</div><h3>Invoices</h3><p>Balances, days overdue and follow-up dates. Overdue rows turn red automatically.</p></div>
+        <div class="feature"><div class="num">05</div><h3>Tax Reserve</h3><p>Choose a rate; the monthly set-aside is calculated for you and tracked against savings.</p></div>
+        <div class="feature"><div class="num">06</div><h3>Monthly P&amp;L</h3><p>Twelve months of income, fees, expenses, net profit and take-home in one tab.</p></div>
+        <div class="feature"><div class="num">07</div><h3>Budget &amp; Goals</h3><p>Budget vs actual and savings goals, updated from your logs.</p></div>
+        <div class="feature"><div class="num">08</div><h3>Settings</h3><p>Your business name, currency, tax rate and the dropdown lists behind every tab.</p></div>
+        <div class="feature"><div class="num">09</div><h3>Start Here</h3><p>A five-minute setup guide inside the workbook — no accounting degree needed.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="calculator">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="kicker">FREE TOOL</p>
+        <h2>How much should you <span class="accent">set aside for tax?</span></h2>
+        <p>Estimate your real monthly profit and tax reserve. It runs entirely in your browser — nothing is sent anywhere.</p>
+      </div>
+      <div class="calc-wrap">
+        <div class="panel">
+          <h3>Your month</h3>
+          <p class="hint">Use averages if your income changes month to month.</p>
+          <div class="field">
+            <label for="income">Gross income this month</label>
+            <div class="inputrow"><select id="currency" aria-label="Currency"><option value="USD">$ USD</option><option value="SGD">S$ SGD</option><option value="GBP">£ GBP</option><option value="EUR">€ EUR</option><option value="AUD">A$ AUD</option><option value="CAD">C$ CAD</option></select><input id="income" type="number" min="0" step="50" value="3000" inputmode="decimal"></div>
+          </div>
+          <div class="field">
+            <label for="fee">Platform / payment fees <span class="sub">(percentage of gross)</span></label>
+            <div class="inputrow"><input id="fee" type="number" min="0" max="100" step="0.5" value="10" inputmode="decimal"><span>%</span></div>
+          </div>
+          <div class="field">
+            <label for="expenses">Business expenses <span class="sub">(software, tools, contractors)</span></label>
+            <div class="inputrow"><input id="expenses" type="number" min="0" step="10" value="300" inputmode="decimal"></div>
+          </div>
+          <div class="field">
+            <label for="tax">Tax set-aside rate <span class="sub">(your estimate)</span></label>
+            <div class="inputrow"><input id="tax" type="number" min="0" max="100" step="1" value="25" inputmode="decimal"><span>%</span></div>
+          </div>
+          <p class="note">Estimates only — not tax advice. Your real rate depends on your country, deductions and total income.</p>
+        </div>
+        <div class="panel results" aria-live="polite">
+          <h3>Your numbers</h3>
+          <p class="hint" id="curlabel">In USD, per month</p>
+          <div class="row"><span>Platform fees</span><span id="r-fees">—</span></div>
+          <div class="row big"><span>Net profit</span><span id="r-net">—</span></div>
+          <div class="row reserve big"><span>Tax reserve</span><span id="r-tax">—</span></div>
+          <div class="row take big"><span>Take-home</span><span id="r-take">—</span></div>
+          <div class="annual" id="r-annual">—</div>
+          <div style="margin-top:18px"><a class="btn btn-primary" style="width:100%" href="https://zreamer.gumroad.com/l/freelancer-finance-os?utm_source=zreamsoft&amp;utm_medium=website&amp;utm_campaign=landing&amp;utm_content=calculator" target="_blank" rel="noopener">Track this automatically — $19</a></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="section-head">
+        <p class="kicker">WHO IT'S FOR</p>
+        <h2>Built for people who <span class="accent">work for themselves.</span></h2>
+      </div>
+      <div class="who">
+        <div><b>Freelancers</b>Paid through Upwork, Fiverr, direct clients or several platforms at once.</div>
+        <div><b>Solo consultants</b>Designers, developers, writers, tutors and creators with irregular income.</div>
+        <div><b>Small service businesses</b>Anyone who needs a clean profit and tax picture without accounting software.</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="pricing">
+    <div class="wrap">
+      <div class="price-card">
+        <div>
+          <p class="kicker">GET THE WORKBOOK</p>
+          <div class="price">$19 <small>USD · one-time</small></div>
+          <ul class="included">
+            <li><span class="tick">✓</span> 9-tab Excel workbook (.xlsx)</li>
+            <li><span class="tick">✓</span> Filled sample workbook so you can see it working</li>
+            <li><span class="tick">✓</span> 3-page quick-start PDF</li>
+            <li><span class="tick">✓</span> Works in Excel 2016+ and Google Sheets</li>
+            <li><span class="tick">✓</span> Personal &amp; commercial license for your own business</li>
+            <li><span class="tick">✓</span> 14-day money-back guarantee</li>
+          </ul>
+        </div>
+        <div>
+          <a class="btn btn-primary" style="width:100%" href="https://zreamer.gumroad.com/l/freelancer-finance-os?utm_source=zreamsoft&amp;utm_medium=website&amp;utm_campaign=landing&amp;utm_content=pricing" target="_blank" rel="noopener">Buy on Gumroad — $19</a>
+          <p class="note" style="text-align:center">Instant download. No subscription. No macros or bank connection.</p>
+          <p class="note" style="text-align:center">Secure checkout and delivery are handled by Gumroad.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="kicker">FAQ</p>
+        <h2>Questions, answered.</h2>
+      </div>
+      <details><summary>Does it work in Google Sheets?</summary><p>Yes. The workbook is an .xlsx file; import it into Google Sheets and the formulas and formatting carry over. Import instructions are included.</p></details>
+      <details><summary>Do I need Microsoft Excel?</summary><p>Excel 2016 or later is ideal. Google Sheets is a free alternative. There are no macros, add-ins or bank connections, so nothing else is required.</p></details>
+      <details><summary>Is this a subscription?</summary><p>No. It is a one-time $19 purchase. You keep the file and can edit it forever.</p></details>
+      <details><summary>Is this tax advice?</summary><p>No. It is a tracking and estimation tool. Your tax rate depends on your country, deductions and total income — check your local rules or ask an accountant.</p></details>
+      <details><summary>Can I use it for client work?</summary><p>The license covers your own business. If you keep books for other businesses, please buy a license per business.</p></details>
+      <details><summary>How do I receive the file?</summary><p>Immediately after checkout, Gumroad gives you a download link. The purchase includes the workbook, a filled sample workbook, a quick-start PDF and the license.</p></details>
+    </div>
+  </section>
+
+  <section class="final">
+    <div class="wrap">
+      <h2>Stop guessing what you actually earned.</h2>
+      <p>Open the sample workbook, see the system, and decide. If it is not for you, Gumroad's 14-day guarantee covers it.</p>
+      <a class="btn btn-primary" href="https://zreamer.gumroad.com/l/freelancer-finance-os?utm_source=zreamsoft&amp;utm_medium=website&amp;utm_campaign=landing&amp;utm_content=final" target="_blank" rel="noopener">Get Freelancer Finance OS — $19</a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <div>© 2026 ZREAMSOFT · <a href="mailto:support@zreamsoft.com">support@zreamsoft.com</a></div>
+    <div><a href="/privacy-policy.htm">Privacy policy</a> · <a href="/">ZREAMSOFT home</a></div>
+    <div>Built with AI assistance; formulas tested and layout reviewed before release.</div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  const $ = id => document.getElementById(id);
+  const income=$("income"), fee=$("fee"), expenses=$("expenses"), tax=$("tax"), cur=$("currency");
+  const label = {USD:"USD",SGD:"SGD",GBP:"GBP",EUR:"EUR",AUD:"AUD",CAD:"CAD"};
+  function money(n){
+    return new Intl.NumberFormat("en-US",{style:"currency",currency:cur.value,maximumFractionDigits:0}).format(Math.round(n));
+  }
+  function calc(){
+    const gross = Math.max(0, +income.value || 0);
+    const feePct = Math.min(100, Math.max(0, +fee.value || 0));
+    const exp = Math.max(0, +expenses.value || 0);
+    const taxPct = Math.min(100, Math.max(0, +tax.value || 0));
+    const fees = gross * feePct / 100;
+    const net = gross - fees - exp;
+    const reserve = Math.max(0, net) * taxPct / 100;
+    const take = net - reserve;
+    $("r-fees").textContent = money(fees);
+    $("r-net").textContent = money(net);
+    $("r-tax").textContent = money(reserve);
+    $("r-take").textContent = money(take);
+    $("curlabel").textContent = "In " + label[cur.value] + ", per month";
+    $("r-annual").textContent = "Annual estimate: net profit " + money(net*12) + " · tax reserve " + money(reserve*12) + " · take-home " + money(take*12) + ".";
+  }
+  [income,fee,expenses,tax].forEach(el => el.addEventListener("input", calc));
+  cur.addEventListener("change", calc);
+  calc();
+})();
+</script>
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Product",
+  "name": "Freelancer Finance OS",
+  "description": "A 9-tab Excel and Google Sheets workbook for freelancers: income, platform fees, expenses, invoice tracking, tax set-aside, monthly P&L and budget.",
+  "brand": {"@type": "Brand", "name": "ZREAMSOFT"},
+  "image": ["https://www.zreamsoft.com/freelance-finance/img/cover.png", "https://www.zreamsoft.com/freelance-finance/img/dashboard.png"],
+  "url": "https://zreamer.gumroad.com/l/freelancer-finance-os",
+  "offers": {
+    "@type": "Offer",
+    "url": "https://zreamer.gumroad.com/l/freelancer-finance-os",
+    "priceCurrency": "USD",
+    "price": "19.00",
+    "availability": "https://schema.org/InStock",
+    "seller": {"@type": "Organization", "name": "ZREAMSOFT"}
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {"@type":"Question","name":"Does it work in Google Sheets?","acceptedAnswer":{"@type":"Answer","text":"Yes. The workbook is an .xlsx file; import it into Google Sheets and the formulas and formatting carry over."}},
+    {"@type":"Question","name":"Do I need Microsoft Excel?","acceptedAnswer":{"@type":"Answer","text":"Excel 2016 or later is ideal. Google Sheets is a free alternative. There are no macros, add-ins or bank connections."}},
+    {"@type":"Question","name":"Is this a subscription?","acceptedAnswer":{"@type":"Answer","text":"No. It is a one-time $19 purchase. You keep the file and can edit it forever."}},
+    {"@type":"Question","name":"Is this tax advice?","acceptedAnswer":{"@type":"Answer","text":"No. It is a tracking and estimation tool. Check your local tax rules or ask an accountant."}},
+    {"@type":"Question","name":"Can I use it for client work?","acceptedAnswer":{"@type":"Answer","text":"The license covers your own business. If you keep books for other businesses, please buy a license per business."}}
+  ]
+}
+</script>
+</body>
+</html>
